@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windows Calculator Clone</title>
+<link rel="stylesheet" href="calculator1.css">
+</head>
+<body>
+
+<div class="calculator">
+
+    <!-- Header -->
+    <div class="header">
+        <div class="app-title">
+            🧮 Calculator
+        </div>
+
+        <button id="modeSwitch" class="mode-btn">
+            Scientific
+        </button>
+    </div>
+
+    <!-- Display -->
+    <div class="display-wrapper">
+        <div class="history">0 + 0</div>
+        <div id="display" class="display">0</div>
+    </div>
+
+    <!-- Scientific Panel -->
+    <div class="scientific-panel hidden">
+
+        <button>sin</button>
+        <button>cos</button>
+        <button>tan</button>
+        <button>π</button>
+
+        <button>log</button>
+        <button>ln</button>
+        <button>x²</button>
+        <button>√</button>
+
+    </div>
+
+    <!-- Main Keys -->
+    <div class="buttons">
+
+        <button class="function">%</button>
+        <button class="function">CE</button>
+        <button class="function">C</button>
+        <button class="operator">⌫</button>
+
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button class="operator">÷</button>
+
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button class="operator">×</button>
+
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button class="operator">−</button>
+
+        <button>±</button>
+        <button>0</button>
+        <button>.</button>
+        <button class="operator">+</button>
+
+        <button class="span-3">0</button>
+        <button class="equal">=</button>
+
+    </div>
+
+</div>
+
+
+
+
+<script>
+const display = document.getElementById("display");
+const switchBtn = document.getElementById('modeSwitch');
+const scientificPanel = document.querySelector('.scientific-panel');
+
+let isScientific = false;
+
+switchBtn.addEventListener('click', () => {
+
+    isScientific = !isScientific;
+
+    if(isScientific){
+        scientificPanel.classList.remove('hidden');
+        switchBtn.textContent = "Standard";
+    }else{
+        scientificPanel.classList.add('hidden');
+        switchBtn.textContent = "Scientific";
+    }
+
+});
+</script>
+
+</body>
+</html>
